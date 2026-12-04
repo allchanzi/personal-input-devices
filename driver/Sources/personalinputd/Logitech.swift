@@ -93,6 +93,22 @@ final class LogitechManager {
         Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
             for d in self?.devices.values ?? [:].values { d.transport.perform { d.readStatus() } }
         }
+        // Diverted buttons can be taken back behind our back (Logi Options+ starting or quitting,
+        // the device resetting its settings): check them and re-apply the device if one was lost.
+        Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in self?.reassertDiversion() }
+    }
+
+    private func reassertDiversion() {
+        for d in devices.values {
+            guard let (_, p) = settings(for: d) else { continue }
+            let wanted = d.divertable.filter { p.buttons[logitechControlName($0)] != nil }
+            guard !wanted.isEmpty else { continue }
+            d.transport.perform { [weak self] in
+                guard let lost = wanted.first(where: { d.isDiverted($0) == false }) else { return }
+                log("logitech: \(d.name): \(logitechControlName(lost)) is no longer diverted (another app?) — re-applying")
+                DispatchQueue.main.async { self?.apply(d) }
+            }
+        }
     }
 
     private func prop(_ d: IOHIDDevice, _ k: String) -> Any? { IOHIDDeviceGetProperty(d, k as CFString) }

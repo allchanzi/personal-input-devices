@@ -189,6 +189,14 @@ final class HIDPPDevice {
         _ = req(Self.reprog, 3, [UInt8(cid >> 8), UInt8(cid & 0xFF), on ? 0x03 : 0x02, 0, 0])
     }
 
+    /// getCidReporting: whether the control is currently diverted to us (nil if the device did not answer).
+    /// Another app (Logi Options+) or a device reset can take a diverted button back without telling us.
+    func isDiverted(_ cid: UInt16) -> Bool? {
+        guard let r = req(Self.reprog, 2, [UInt8(cid >> 8), UInt8(cid & 0xFF)]), r.count > 6,
+              (UInt16(r[4]) << 8 | UInt16(r[5])) == cid else { return nil }
+        return r[6] & 0x01 != 0
+    }
+
     func setDPI(_ dpi: Int) {
         if req(Self.dpiFeature, 3, [0, UInt8(dpi >> 8 & 0xFF), UInt8(dpi & 0xFF)]) != nil { self.dpi = dpi }
     }
