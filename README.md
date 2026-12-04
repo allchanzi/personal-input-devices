@@ -33,6 +33,46 @@ Double-clicking the app opens the web UI.
 Rebuilding a service (`make -C service services`) never needs new permissions; rebuilding the app
 itself (`make -C service app` + `install`) does.
 
+## Install on another Mac
+
+Apple silicon, macOS 13+. No Xcode or Rust needed: the binaries come from a GitHub Release.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/allchanzi/personal-input-devices/main/scripts/install.sh | bash
+```
+
+The repo may be private: then raw.githubusercontent.com needs auth, so use `gh` (after `gh auth login`):
+
+```sh
+gh api repos/allchanzi/personal-input-devices/contents/scripts/install.sh -H "Accept: application/vnd.github.raw" | bash
+```
+
+The installer clones the repo to `~/personal-input-devices` (asks; ssh key first, https/gh as fallback),
+downloads the latest `personal-input-devices-<version>-macos-arm64.tar.gz` release (with `gh`, or `curl`
+plus `GITHUB_TOKEN` for a private repo), copies the binaries into the checkout, installs
+`~/Applications/PersonalInputService.app` and the LaunchAgent. Then grant **Input Monitoring** and
+**Accessibility** in System Settings → Privacy & Security and open http://localhost:7700.
+The checkout must be able to push (ssh key or `gh auth setup-git`): the web app commits keymap changes.
+
+Updating is the same command (or `~/personal-input-devices/scripts/install.sh`). It never touches your
+git state (run `git pull` yourself), and it replaces the app bundle only when
+`Contents/Resources/bundle.sha` (hash of `service/Sources/main.swift`, `Info.plist` and the icon source)
+changed. An ad-hoc signed bundle gets a new signature on every build and macOS drops its permissions, so
+an unchanged app is kept and only restarted; the installer says when you must grant permissions again.
+
+Options: `--dir DIR`, `--version v0.2.0`, `--from file.tar.gz` (local tarball), `--yes`, `--dry-run`.
+
+## Release a new version
+
+```sh
+git tag v0.x.y && git push --tags
+```
+
+`.github/workflows/release.yml` builds on a macOS arm64 runner and publishes the tarball as a GitHub
+Release (it can also be started by hand from the Actions tab; without a version it only uploads a
+workflow artifact). Build the same tarball locally with `make -C service package` (→ `dist/`); both
+run `scripts/package.sh`.
+
 ## Web app — http://localhost:7700
 
 - **Sofle keymap** — edit layers and encoders on a picture of the board; saves `config/sofle.keymap`

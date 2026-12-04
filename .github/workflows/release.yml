@@ -1,0 +1,82 @@
+name: Release macOS app
+# Builds the web app, personalinputd + tools and PersonalInputService.app on Apple silicon and
+# publishes personal-input-devices-<version>-macos-arm64.tar.gz as a GitHub Release.
+# Install it on a Mac with scripts/install.sh (see README "Install on another Mac").
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Tag to release (e.g. v0.2.0; created at this commit if missing). Empty: build only, upload as a workflow artifact."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-15 # arm64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # git describe for untagged builds
+
+      - name: Version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then v="$GITHUB_REF_NAME"
+          elif [ -n "$INPUT_VERSION" ]; then v="$INPUT_VERSION"
+          else v="dev-$(git rev-parse --short HEAD)"; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Version: $v"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: driver/.build
+          key: spm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('driver/Package.resolved', 'driver/Package.swift') }}
+          restore-keys: spm-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          swift --version
+          cargo --version
+
+      - name: Build and package
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: scripts/package.sh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: personal-input-devices-${{ steps.version.outputs.version }}-macos-arm64
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+      - name: GitHub Release
+        if: github.ref_type == 'tag' || inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" dist/*.tar.gz --clobber
+          else
+            gh release create "$VERSION" dist/*.tar.gz --title "$VERSION" --generate-notes --target "$GITHUB_SHA"
+          fi

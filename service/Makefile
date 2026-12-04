@@ -7,15 +7,21 @@ BUNDLE := $(BUILD)/$(NAME).app
 APP    := $(HOME)/Applications/$(NAME).app
 AGENT  := $(HOME)/Library/LaunchAgents/$(LABEL).plist
 DOMAIN := gui/$(shell id -u)
+# Extra swiftc flags, e.g. "-target arm64-apple-macos13.0" for a release that runs on older macOS
+# (scripts/package.sh sets this; plain swiftc targets the macOS it runs on).
+SWIFTFLAGS ?=
+# Hash of everything that goes into the app bundle. scripts/install.sh only replaces an installed
+# bundle (and so loses its permissions) when this changes.
+BUNDLE_SHA = $(shell cat Sources/main.swift Info.plist icon/make-icon.swift | shasum -a 256 | cut -d' ' -f1)
 
-.PHONY: all app services build install uninstall restart reload logs status
+.PHONY: all app services build install uninstall restart reload logs status package
 
 all: build
 
 # Everything the service runs. Rebuilding these never needs new permissions.
 services:
 	cargo build --release --manifest-path $(ROOT)/app/Cargo.toml
-	$(MAKE) -C $(ROOT)/driver daemon tools
+	$(MAKE) -C $(ROOT)/driver daemon tools SWIFTFLAGS='$(SWIFTFLAGS)'
 
 # The app bundle. Rebuilding it changes its signature, so macOS asks for the permissions again:
 # only needed when Sources/main.swift, Info.plist or the icon change.
@@ -24,7 +30,8 @@ app:
 	cp Info.plist $(BUNDLE)/Contents/Info.plist
 	swift icon/make-icon.swift $(BUILD) >/dev/null
 	iconutil -c icns $(BUILD)/$(NAME).iconset -o $(BUNDLE)/Contents/Resources/$(NAME).icns
-	swiftc -O Sources/main.swift -o $(BUNDLE)/Contents/MacOS/$(NAME)
+	swiftc -O $(SWIFTFLAGS) Sources/main.swift -o $(BUNDLE)/Contents/MacOS/$(NAME)
+	echo $(BUNDLE_SHA) > $(BUNDLE)/Contents/Resources/bundle.sha
 	codesign --force --sign - --identifier $(LABEL) $(BUNDLE)
 
 build: services
@@ -46,6 +53,10 @@ install: build
 		mv -f $(AGENT).new $(AGENT); echo "loading the agent"; \
 		/bin/sh -c "trap '' TERM HUP INT; launchctl bootout $(DOMAIN)/$(LABEL) 2>/dev/null; launchctl bootstrap $(DOMAIN) $(AGENT)" </dev/null >/dev/null 2>&1 & \
 	fi
+
+# Release tarball for other Macs (same script as .github/workflows/release.yml): dist/*.tar.gz
+package:
+	$(ROOT)/scripts/package.sh $(ROOT)/dist
 
 uninstall:
 	-launchctl bootout $(DOMAIN)/$(LABEL)

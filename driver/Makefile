@@ -2,6 +2,7 @@
 DIR   := $(abspath .)
 BUILD := $(DIR)/build
 RUN   := $(DIR)/tools/run-in-service.sh
+SWIFTFLAGS ?=
 
 .PHONY: all daemon tools check reload listen ledtest sideled
 
@@ -14,8 +15,8 @@ daemon:
 tools:
 	@mkdir -p $(BUILD)
 	rm -f $(BUILD)/listen $(BUILD)/razercmd
-	swiftc -O tools/listen.swift -o $(BUILD)/listen
-	swiftc -O tools/razercmd.swift -o $(BUILD)/razercmd
+	swiftc -O $(SWIFTFLAGS) tools/listen.swift -o $(BUILD)/listen
+	swiftc -O $(SWIFTFLAGS) tools/razercmd.swift -o $(BUILD)/razercmd
 
 check: daemon
 	$(BUILD)/personalinputd --config config.yaml --check
