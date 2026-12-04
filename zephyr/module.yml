@@ -1,3 +1,8 @@
+name: personal-input-devices
 build:
+  # Raw HID position reporter for the Sofle central (left) half; only built
+  # when CONFIG_RAW_HID is on (sofle_left.conf).
+  cmake: zmk-position-reporter
+  kconfig: zmk-position-reporter/Kconfig
   settings:
     board_root: .

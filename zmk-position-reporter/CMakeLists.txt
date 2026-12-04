@@ -1,0 +1,5 @@
+if(CONFIG_ZMK_POSITION_REPORTER)
+  zephyr_library()
+  zephyr_library_sources(src/position_reporter.c)
+  zephyr_library_include_directories(${APPLICATION_SOURCE_DIR}/include)
+endif()

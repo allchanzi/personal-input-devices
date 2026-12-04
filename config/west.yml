@@ -4,11 +4,19 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: zzeneg
+      url-base: https://github.com/zzeneg
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
     - name: zmk
       remote: zmkfirmware
       import: app/west.yml
+    # Raw HID over USB and BLE (vendor page 0xFF60, usage 0x61), used by the
+    # position reporter (zmk-position-reporter/). Pinned: main as of 2026-08-24,
+    # which targets ZMK v0.3 and has the USB static-buffer fix.
+    - name: zmk-raw-hid
+      remote: zzeneg
+      revision: 6a37765dfab6197292e7a9f47305dcf87386d56a
   self:
     path: config

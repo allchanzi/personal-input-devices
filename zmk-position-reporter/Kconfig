@@ -1,0 +1,27 @@
+# Reports physical key positions, encoder ticks and the active layers to the
+# host over a vendor raw HID interface (zzeneg/zmk-raw-hid), next to the normal
+# keyboard. Typing is unaffected: hosts without a companion app ignore it.
+
+config ZMK_POSITION_REPORTER
+    bool "Report key positions and layer state over raw HID"
+    default y
+    depends on RAW_HID
+
+if ZMK_POSITION_REPORTER
+
+config ZMK_POSITION_REPORTER_QUEUE_SIZE
+    int "Reports buffered while the host is slow"
+    default 32
+
+config ZMK_POSITION_REPORTER_THREAD_PRIORITY
+    int "Sender thread priority"
+    default 10
+    help
+      Must stay below (numerically above) ZMK_BLE_THREAD_PRIORITY and the
+      split/keymap work, so sending never delays keyboard reports.
+
+config ZMK_POSITION_REPORTER_STACK_SIZE
+    int "Sender thread stack size"
+    default 1536
+
+endif
