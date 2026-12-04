@@ -1,0 +1,23 @@
+[
+  {
+    "args": [
+      "--no-open",
+      "--root",
+      "{root}"
+    ],
+    "description": "Web app on http://localhost:7700 (app/)",
+    "enabled": true,
+    "name": "web",
+    "program": "app/target/release/devices"
+  },
+  {
+    "args": [
+      "--config",
+      "{root}/driver/config.yaml"
+    ],
+    "description": "Input driver: Razer Tartarus Pro, Logitech mice, Sofle driver keys (driver/)",
+    "enabled": true,
+    "name": "personalinputd",
+    "program": "driver/build/personalinputd"
+  }
+]

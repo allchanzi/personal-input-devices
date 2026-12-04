@@ -1,0 +1,36 @@
+# Logitech devices — written by the devices app (Logitech page); loaded by personalinputd.
+# Reference: driver/README.md. Previous version: driver/build/logitech.backup.yaml
+
+devices:
+  ERGO M575S Trackball:
+    buttons:
+      back:
+        use: mac_screen_right
+      forward:
+        use: mac_screen_left
+      middle:
+        use: mac_overview
+    layers:
+      warthunder: {}
+    sync_layers: false
+  LIFT FOR MAC:
+    buttons:
+      back:
+        use: mac_screen_right
+      dpi_switch:
+        use: mac_overview
+      forward:
+        use: mac_screen_left
+    sync_layers: false
+  MX Master 3S:
+    buttons:
+      back:
+        use: mac_screen_right
+      forward:
+        use: mac_screen_left
+      gesture:
+        use: mac_overview
+    layers:
+      warthunder:
+        dpi: 800
+    sync_layers: false

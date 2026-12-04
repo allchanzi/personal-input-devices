@@ -1,0 +1,7 @@
+# Sofle driver keys — written by the devices app (Sofle page); loaded by personalinputd.
+# The Sofle's firmware sends F13…F20 (or Shift+F13…F20) on chosen keys; personalinputd swallows them on
+# this Mac and runs the action below instead (same actions as Tartarus inputs / Logitech buttons).
+# Previous version: driver/build/sofle-driver.backup.yaml
+
+keys:
+  f13: escape

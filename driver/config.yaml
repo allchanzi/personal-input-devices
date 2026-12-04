@@ -1,0 +1,87 @@
+# personalinputd config — written by the devices app (app/). Hand edits are fine too,
+# but saving from the app rewrites this file without comments.
+# Previous version: build/config.backup.yaml. Action reference: README.md
+
+base_layer: base
+device:
+  actuation: 0.4
+  analog: true
+  autorepeat_delay: 0.4
+  autorepeat_rate: 30
+  release: 0.3
+layers:
+  base:
+    color: '#00fffb'
+    keys:
+      '01': '1'
+      '02': '2'
+      '03': '3'
+      '04': '4'
+      '05': '5'
+      '06': tab
+      '07': q
+      '08': w
+      '09': e
+      '10': r
+      '11': capslock
+      '12': a
+      '13': s
+      '14': d
+      '15': f
+      '16': shift
+      '17': z
+      '18': x
+      '19': c
+      '20': space
+      down: down
+      left: left
+      right: right
+      thumb:
+        cycle:
+        - base
+        - warthunder
+      up: up
+      wheel_click:
+        mouse: middle
+      wheel_down:
+        scroll: -1
+      wheel_up:
+        scroll: 1
+  test:
+    keys:
+      '18':
+        use: mac_screen_left
+      '19':
+        use: mac_screen_right
+      thumb:
+        toggle: base
+  warthunder:
+    color: '#ff2200'
+    key_colors:
+      '08': '#00ff1e'
+      '12': '#00ff04'
+      '13': '#04ff00'
+      '14': '#00ff11'
+    keys:
+      '08':
+        actuation: 0.2
+        key: w
+        release: 0.15
+      '12':
+        actuation: 0.2
+        key: a
+        release: 0.15
+      '13':
+        actuation: 0.2
+        key: s
+        release: 0.15
+      '14':
+        actuation: 0.2
+        key: d
+        release: 0.15
+      thumb:
+        toggle: test
+lighting:
+  brightness: 255
+  color: '#00ffd5'
+  effect: static

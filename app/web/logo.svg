@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26345c"/><stop offset="1" stop-color="#0e1222"/></linearGradient>
+    <radialGradient id="glow" cx="512" cy="554" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5b9dff" stop-opacity=".35"/><stop offset="1" stop-color="#5b9dff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="skirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset="1" stop-color="#183c8c"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cbeff"/><stop offset="1" stop-color="#5b9dff"/></linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#glow)"/>
+  <rect x="262" y="274" width="500" height="500" rx="96" fill="url(#skirt)"/>
+  <rect x="312" y="314" width="400" height="380" rx="70" fill="url(#top)" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>
+  <path d="M352 504 C 380 470, 395 470, 410 494 S 440 560, 462 540 S 500 420, 530 440 S 575 610, 600 580 S 650 380, 672 410"
+        fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

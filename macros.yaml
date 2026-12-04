@@ -1,0 +1,21 @@
+# Shared macro library for every device in this repo (edited on the web app's Macros page).
+#   Tartarus:  an input with `use: <id>`         Sofle:  the binding `&m_<id>`
+# Steps: key: "alt+1" | text: "hello" | delay: 50 (ms) | media: play | shell: "…" (Tartarus & mice only)
+# A macro with a single key step is held while the key is held (e.g. alt+1).
+macros:
+  alt_1:
+    name: Alt+1
+    steps:
+    - key: alt+1
+  mac_overview:
+    name: mac-overview
+    steps:
+    - key: ctrl+up
+  mac_screen_left:
+    name: mac-screen-left
+    steps:
+    - key: ctrl+left
+  mac_screen_right:
+    name: mac-screen-right
+    steps:
+    - key: ctrl+right

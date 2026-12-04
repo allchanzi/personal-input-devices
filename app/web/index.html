@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PersonalInputService</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#/service"><img src="/static/logo.svg" alt="" width="26" height="26"><span>PersonalInputService</span></a>
+    <nav id="nav">
+      <div class="nav-label">DEVICES</div>
+      <a href="#/sofle" data-page="sofle">Sofle keymap</a>
+      <a href="#/tartarus" data-page="tartarus">Tartarus</a>
+      <div id="nav-logitech"><a href="#/logitech" data-page="logitech">Logitech</a></div>
+      <a href="#/esphome" data-page="esphome">ESPHome</a>
+      <div class="nav-label">GENERAL</div>
+      <a href="#/macros" data-page="macros">Macros</a>
+      <a href="#/firmware" data-page="firmware">Build &amp; flash</a>
+      <a href="#/display" data-page="display">Sofle display</a>
+      <a href="#/service" data-page="service">Service</a>
+    </nav>
+    <div class="repo"><span id="svc" class="badge"></span><span id="repo"></span></div>
+  </aside>
+  <main id="page"></main>
+  <div id="toasts" aria-live="polite"></div>
+  <section id="job" class="job hidden" aria-label="Job output">
+    <div class="job-head">
+      <span id="job-title"></span>
+      <span id="job-state" class="badge"></span>
+      <button class="ghost" id="job-close" title="Close">✕</button>
+    </div>
+    <pre id="job-log"></pre>
+  </section>
+</body>
+</html>

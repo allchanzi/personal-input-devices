@@ -238,8 +238,9 @@ static int sensor_listener(const zmk_event_t *eh) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 
-    const struct sensor_value *value = &ev->channel_data[0].value;
-    int direction = value->val1 != 0 ? value->val1 : value->val2;
+    // Copy out of the packed event struct (no unaligned pointer).
+    const struct sensor_value value = ev->channel_data[0].value;
+    int direction = value.val1 != 0 ? value.val1 : value.val2;
     if (direction != 0) {
         enqueue((struct reporter_msg){
             .type = MSG_SENSOR,

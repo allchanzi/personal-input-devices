@@ -1,5 +1,14 @@
 name: Build ZMK firmware
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore:
+      - "esphome/**"
+      - "**.md"
+  pull_request:
+    paths-ignore:
+      - "esphome/**"
+      - "**.md"
+  workflow_dispatch:
 
 jobs:
   build:

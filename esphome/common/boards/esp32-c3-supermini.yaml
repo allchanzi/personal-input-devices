@@ -1,0 +1,32 @@
+# ESP32-C3 SuperMini
+# Usable GPIO: 0-10, 20 (RX), 21 (TX)
+#   GPIO8  = onboard blue LED (active low, also a strapping pin)
+#   GPIO9  = BOOT button (active low, strapping pin)
+#   GPIO2  = strapping pin, avoid pulling low at boot
+#   GPIO0-4 are ADC-capable
+# Default I2C in this repo: SDA GPIO6, SCL GPIO7
+# Default SPI in this repo: SCK GPIO4, MOSI GPIO5 (MISO GPIO3 if needed)
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+wifi:
+  # SuperMini's PCB antenna is badly tuned; full TX power often fails to
+  # connect. 8.5 dB is the commonly working value.
+  output_power: 8.5dB
+
+status_led:
+  pin:
+    number: GPIO8
+    inverted: true
+
+binary_sensor:
+  - platform: gpio
+    name: Boot button
+    pin:
+      number: GPIO9
+      inverted: true
+      mode: INPUT_PULLUP

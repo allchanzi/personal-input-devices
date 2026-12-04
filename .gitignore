@@ -1,2 +1,28 @@
 .zmk/
 firmware/
+
+# ESPHome
+esphome/secrets.yaml
+esphome/.esphome/
+esphome/**/.pioenvs/
+esphome/**/.piolibdeps/
+
+# Razer Tartarus driver
+driver/build/
+driver/.build/
+driver/secrets.yaml
+driver/*.log
+
+# devices app
+app/target/
+app/cache/
+driver/.config.check.yaml
+
+# PersonalInputService
+service/build/
+service/logs/
+service/run/
+
+# macOS / local probe builds
+.DS_Store
+logitech/build/
